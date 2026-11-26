@@ -631,20 +631,254 @@
             }
         }
 
-        @media (max-width: 480px) {
-            .floating-whatsapp {
-                bottom: 15px;
-                right: 15px;
+        .floating-whatsapp {
+            bottom: 15px;
+            right: 15px;
+        }
+
+        .floating-whatsapp-link {
+            width: 50px;
+            height: 50px;
+        }
+
+        .floating-whatsapp-link i {
+            font-size: 1.6rem;
+        }
+
+        /* ===== Tombol header: Unduh Formulir & Bantuan/Kontak ===== */
+        .main-nav .nav-link.nav-download,
+        .main-nav .nav-link.nav-kontak {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 10px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            /* mencegah teks turun ke baris kedua */
+            border: 1.5px solid transparent;
+            box-shadow: none;
+            transition: transform .25s ease, box-shadow .25s ease,
+                background .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .main-nav .nav-link.nav-download i,
+        .main-nav .nav-link.nav-kontak i {
+            font-size: 0.85em;
+            transition: transform .25s ease;
+        }
+
+        /* Unduh Formulir: aksen utama (gradien oranye) */
+        .main-nav .nav-link.nav-download {
+            background: linear-gradient(135deg, #ea5a0c, #f59e0b);
+            color: #fff !important;
+            box-shadow: 0 4px 14px rgba(234, 90, 12, .28);
+        }
+
+        .main-nav .nav-link.nav-download:hover {
+            background: linear-gradient(135deg, #ea5a0c, #f59e0b);
+            color: #fff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(234, 90, 12, .38);
+        }
+
+        .main-nav .nav-link.nav-download:hover i {
+            transform: translateY(2px);
+            /* ikon download "turun" saat hover */
+        }
+
+        /* Bantuan/Kontak: kaca transparan + garis tipis */
+        .main-nav .nav-link.nav-kontak {
+            background: rgba(255, 255, 255, .12);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border-color: rgba(255, 255, 255, .55);
+            color: #fff !important;
+        }
+
+        .main-nav .nav-link.nav-kontak:hover {
+            background: #fff;
+            border-color: #fff;
+            color: #b45309 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+
+        .main-nav .nav-link.nav-kontak:hover i {
+            transform: rotate(-15deg);
+            /* ikon telepon sedikit miring */
+        }
+
+        /* Saat header sudah putih setelah scroll */
+        .main-header.scrolled .main-nav .nav-link.nav-kontak {
+            background: transparent;
+            border-color: rgba(30, 60, 114, .35);
+            color: #1e3c72 !important;
+        }
+
+        .main-header.scrolled .main-nav .nav-link.nav-kontak:hover {
+            background: #1e3c72;
+            border-color: #1e3c72;
+            color: #fff !important;
+        }
+
+        /* Layar sedang: perkecil sedikit biar tidak sesak */
+        @media (max-width: 1200px) {
+
+            .main-nav .nav-link.nav-download,
+            .main-nav .nav-link.nav-kontak {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+        }
+
+        /* Menu mobile: tombol penuh selebar menu */
+        .mobile-nav .nav-download,
+        .mobile-nav .nav-kontak {
+            margin: 6px 0 0;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        /* ===== Header: tata letak ringkas ===== */
+        .main-header .container {
+            max-width: 100%;
+            padding-left: 28px;
+            padding-right: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .main-nav .nav-link {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* ===== Tombol Unduh Formulir & Bantuan/Kontak ===== */
+        .main-nav .nav-link.nav-download,
+        .main-nav .nav-link.nav-kontak {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-left: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1.5px solid transparent;
+            transition: transform .25s ease, box-shadow .25s ease, filter .25s ease,
+                background-color .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        /* matikan garis bawah / latar putih bawaan .nav-link */
+        .main-nav .nav-link.nav-download::after,
+        .main-nav .nav-link.nav-kontak::after,
+        .main-nav .nav-link.nav-download::before,
+        .main-nav .nav-link.nav-kontak::before {
+            display: none !important;
+            content: none !important;
+        }
+
+        /* Unduh Formulir (oranye) */
+        .main-nav .nav-link.nav-download,
+        .main-nav .nav-link.nav-download:hover,
+        .main-nav .nav-link.nav-download:focus,
+        .main-nav .nav-link.nav-download:active {
+            background: linear-gradient(135deg, #ea5a0c, #f59e0b) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 14px rgba(234, 90, 12, .30) !important;
+        }
+
+        .main-nav .nav-link.nav-download:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 20px rgba(234, 90, 12, .40) !important;
+        }
+
+        /* Bantuan/Kontak (kaca transparan) */
+        .main-nav .nav-link.nav-kontak {
+            background: rgba(255, 255, 255, .14) !important;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border-color: rgba(255, 255, 255, .6);
+            color: #fff !important;
+            box-shadow: none !important;
+        }
+
+        .main-nav .nav-link.nav-kontak:hover,
+        .main-nav .nav-link.nav-kontak:focus {
+            background: #fff !important;
+            border-color: #fff;
+            color: #b45309 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .18) !important;
+        }
+
+        /* Header putih setelah scroll */
+        .main-header.scrolled .main-nav .nav-link.nav-kontak {
+            background: transparent !important;
+            border-color: rgba(30, 60, 114, .4);
+            color: #1e3c72 !important;
+        }
+
+        .main-header.scrolled .main-nav .nav-link.nav-kontak:hover {
+            background: #1e3c72 !important;
+            border-color: #1e3c72;
+            color: #fff !important;
+        }
+
+        /* Layar menengah: lebih rapat supaya tidak terpotong */
+        @media (max-width: 1400px) {
+            .main-nav .nav-link {
+                padding: 7px 9px;
+                font-size: 0.85rem;
             }
 
-            .floating-whatsapp-link {
-                width: 50px;
-                height: 50px;
+            .main-nav .nav-link.nav-download,
+            .main-nav .nav-link.nav-kontak {
+                padding: 7px 13px;
+                font-size: 0.8rem;
+                margin-left: 4px;
             }
 
-            .floating-whatsapp-link i {
-                font-size: 1.6rem;
+            .logo-secondary {
+                height: 38px;
             }
+        }
+
+        @media (max-width: 1200px) {
+            .main-nav .nav-link {
+                padding: 6px 7px;
+                font-size: 0.8rem;
+            }
+
+            .main-nav .nav-link.nav-kontak span {
+                display: none;
+            }
+
+            /* tinggal ikon bila sempit */
+        }
+
+        /* Menu mobile */
+        .mobile-nav .nav-download,
+        .mobile-nav .nav-kontak {
+            margin: 6px 0 0;
+            justify-content: center;
         }
     </style>
 </head>
@@ -685,6 +919,8 @@
                 <a href="{{ route('Galeri') }}" class="nav-link active">Galeri</a>
                 <a href="{{ url('/kepesertaan') }}" class="nav-link">Kepesertaan</a>
                 <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
+                <a href="{{ route('wbs.index') }}"
+                    class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
                 <a href="{{ route('formulir') }}" class="nav-link nav-download">
                     <i class="fas fa-download"></i> Unduh Formulir
                 </a>
@@ -694,11 +930,13 @@
             </nav>
 
             <div class="mobile-nav" id="mobileNav">
-                <a href="{{ url('/') }}" class="nav-link">Beranda</a>
+                <a href="{{ url('/') }}" class="nav-link active">Beranda</a>
                 <a href="{{ url('/profile') }}" class="nav-link">Profil</a>
-                <a href="{{ route('Galeri') }}" class="nav-link active">Galeri</a>
+                <a href="{{ route('Galeri') }}" class="nav-link">Galeri</a>
                 <a href="{{ url('/kepesertaan') }}" class="nav-link">Kepesertaan</a>
                 <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
+                <a href="{{ route('wbs.index') }}"
+                    class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
                 <a href="{{ route('formulir') }}" class="nav-link nav-download">
                     <i class="fas fa-download"></i> Unduh Formulir
                 </a>
@@ -706,6 +944,7 @@
                     <i class="fas fa-phone-alt"></i> Bantuan/Kontak
                 </a>
             </div>
+
 
             <div class="header-actions">
                 <button class="mobile-menu-btn">

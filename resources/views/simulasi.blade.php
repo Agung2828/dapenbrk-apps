@@ -790,21 +790,30 @@
                 <a href="{{ route('Galeri') }}" class="nav-link">Galeri</a>
                 <a href="{{ url('/kepesertaan') }}" class="nav-link">Kepesertaan</a>
                 <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
-                <a href="{{ route('formulir') }}" class="nav-link nav-download"><i class="fas fa-download"></i> Unduh
-                    Formulir</a>
-                <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak"><i class="fas fa-phone-alt"></i>
-                    Bantuan/Kontak</a>
+                <a href="{{ route('wbs.index') }}"
+                    class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
+                <a href="{{ route('formulir') }}" class="nav-link nav-download">
+                    <i class="fas fa-download"></i> Unduh Formulir
+                </a>
+                <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak">
+                    <i class="fas fa-phone-alt"></i> Bantuan/Kontak
+                </a>
             </nav>
+
             <div class="mobile-nav" id="mobileNav">
                 <a href="{{ url('/') }}" class="nav-link">Beranda</a>
                 <a href="{{ url('/profile') }}" class="nav-link">Profil</a>
                 <a href="{{ route('Galeri') }}" class="nav-link">Galeri</a>
                 <a href="{{ url('/kepesertaan') }}" class="nav-link">Kepesertaan</a>
                 <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
-                <a href="{{ route('formulir') }}" class="nav-link nav-download"><i class="fas fa-download"></i> Unduh
-                    Formulir</a>
-                <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak"><i class="fas fa-phone-alt"></i>
-                    Bantuan/Kontak</a>
+                <a href="{{ route('wbs.index') }}"
+                    class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
+                <a href="{{ route('formulir') }}" class="nav-link nav-download">
+                    <i class="fas fa-download"></i> Unduh Formulir
+                </a>
+                <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak">
+                    <i class="fas fa-phone-alt"></i> Bantuan/Kontak
+                </a>
             </div>
             <div class="header-actions">
                 <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>

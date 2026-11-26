@@ -1,5 +1,7 @@
 @extends('layout.user.index')
 
+@section('title', 'WBS - Dana Pensiun Bank Riau Kepri')
+
 @section('content')
     <!DOCTYPE html>
     <html lang="id">
@@ -25,6 +27,8 @@
                 --red: #dc3545;
                 --red2: #b91c1c;
                 --green: #10b981;
+                --ember: #d9570f;
+                --cyan: #22d3ee;
                 --bg: #f5f7fa;
                 --line: #e5e7eb;
                 --muted: #6b7280;
@@ -55,7 +59,7 @@
                 scroll-behavior: smooth
             }
 
-            /* Loader & backsound */
+            /* ===== Loader & backsound ===== */
             #loader-wrapper {
                 position: fixed;
                 inset: 0;
@@ -114,7 +118,7 @@
                 background: rgba(0, 0, 0, .85)
             }
 
-            /* Header buttons (selaras Profil/Kepesertaan) */
+            /* ===== Header buttons (selaras Profil/Kepesertaan) ===== */
             .logo-section .logo {
                 display: flex;
                 align-items: center;
@@ -191,7 +195,7 @@
                 transition: width .1s linear
             }
 
-            /* ===== Kartu utama + tab (didesain ulang: segmented pill + sliding indicator) ===== */
+            /* ===== Kartu utama + tab (segmented pill + sliding indicator) ===== */
             .wbs-card {
                 position: relative;
                 z-index: 2;
@@ -409,7 +413,7 @@
                 margin-bottom: 12px
             }
 
-            /* ===== Scroll-spy vertikal (Alur, Kategori, Prosedur) ===== */
+            /* ===== Scroll-spy vertikal (dipakai Kategori) ===== */
             .spy {
                 --dot: 54px;
                 --pl: 84px;
@@ -531,16 +535,6 @@
                 transform: scaleY(1)
             }
 
-            .spy-tag {
-                display: inline-block;
-                font-size: 11.5px;
-                font-weight: 800;
-                letter-spacing: .08em;
-                text-transform: uppercase;
-                color: var(--amber);
-                margin-bottom: 4px
-            }
-
             .spy-card h4 {
                 color: var(--navy);
                 font-size: 17px;
@@ -550,23 +544,6 @@
             .spy-card p {
                 font-size: 14px;
                 color: #555
-            }
-
-            .spy-card .bgi {
-                position: absolute;
-                right: 18px;
-                top: 50%;
-                transform: translateY(-50%);
-                font-size: 54px;
-                color: var(--navy);
-                opacity: .06;
-                transition: .5s
-            }
-
-            .spy-item.active .bgi {
-                opacity: .13;
-                color: var(--amber);
-                transform: translateY(-50%) rotate(-8deg) scale(1.1)
             }
 
             .spy.sm .spy-card {
@@ -584,196 +561,6 @@
                 margin-top: 4px
             }
 
-            .ticket-note {
-                display: flex;
-                gap: 8px;
-                align-items: center;
-                margin-top: 10px;
-                font-size: 12.5px;
-                font-weight: 700;
-                color: var(--navy)
-            }
-
-            .ticket-note i {
-                color: var(--amber)
-            }
-
-            /* ===== Prosedur: alur zig-zag kecil, dengan garis "ular" ===== */
-            .zig-wrap {
-                position: relative;
-                max-width: 560px;
-                margin: 0 auto;
-                padding: 6px 0
-            }
-
-            .zig-svg {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                overflow: visible;
-                z-index: 0;
-                pointer-events: none
-            }
-
-            .zig-svg path {
-                fill: none;
-                stroke: url(#zigGrad);
-                stroke-width: 3;
-                stroke-linecap: round;
-                stroke-dasharray: 1;
-                stroke-dashoffset: 1;
-                transition: stroke-dashoffset .1s linear
-            }
-
-            .zig-item {
-                position: relative;
-                z-index: 1;
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                max-width: 78%;
-                margin: 0 0 34px;
-                opacity: 0;
-                transition: opacity .6s ease, transform .6s ease
-            }
-
-            .zig-item.L {
-                margin-right: auto;
-                flex-direction: row;
-                transform: translateX(-16px)
-            }
-
-            .zig-item.R {
-                margin-left: auto;
-                flex-direction: row-reverse;
-                text-align: right;
-                transform: translateX(16px)
-            }
-
-            .zig-item.in {
-                opacity: 1;
-                transform: none
-            }
-
-            .zig-dot {
-                position: relative;
-                flex: 0 0 58px;
-                width: 58px;
-                height: 58px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, var(--navy), var(--blue));
-                border: 3px solid #fff;
-                box-shadow: 0 6px 16px rgba(30, 60, 114, .28);
-                overflow: hidden
-            }
-
-            .zig-dot img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block
-            }
-
-            .zig-num {
-                position: absolute;
-                bottom: -4px;
-                right: -4px;
-                width: 20px;
-                height: 20px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, var(--red), var(--gold));
-                color: #fff;
-                font-size: 10.5px;
-                font-weight: 800;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border: 2px solid #fff;
-                z-index: 1
-            }
-
-            .zig-card {
-                background: #fff;
-                border: 1.5px solid var(--line);
-                border-radius: 14px;
-                padding: 10px 14px;
-                box-shadow: 0 6px 16px rgba(30, 60, 114, .07);
-                transition: .25s
-            }
-
-            .zig-item:hover .zig-card {
-                border-color: var(--gold);
-                box-shadow: 0 10px 22px rgba(245, 158, 11, .15)
-            }
-
-            .zig-card h4 {
-                color: var(--navy);
-                font-size: 13.5px;
-                margin-bottom: 2px
-            }
-
-            .zig-card p {
-                font-size: 12px;
-                color: #666;
-                line-height: 1.45
-            }
-
-            .zig-tag {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-                margin-top: 6px;
-                font-size: 10.5px;
-                font-weight: 700;
-                color: var(--amber)
-            }
-
-            .zig-branch {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 8px;
-                margin: -14px 0 30px;
-                position: relative;
-                z-index: 1
-            }
-
-            .zig-mini {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 5px 12px;
-                border-radius: 50px;
-                font-size: 11px;
-                font-weight: 800
-            }
-
-            .zig-mini.no {
-                background: #fef2f2;
-                color: var(--red2);
-                border: 1px solid #fecaca
-            }
-
-            .zig-mini.yes {
-                background: #ecfdf5;
-                color: #065f46;
-                border: 1px solid #a7f3d0
-            }
-
-            @media(max-width:560px) {
-
-                .zig-item.L,
-                .zig-item.R {
-                    max-width: 88%;
-                    margin-left: auto;
-                    margin-right: auto;
-                    flex-direction: row;
-                    text-align: left;
-                    transform: translateY(16px)
-                }
-            }
-
             @media(max-width:768px) {
                 .spy {
                     --dot: 44px;
@@ -788,14 +575,766 @@
                 .spy-card {
                     padding: 16px
                 }
+            }
 
-                .spy-card .bgi {
-                    font-size: 38px;
-                    right: 12px
+            /* =========================================================
+                                               PROSEDUR PELAPORAN WBS — PREMIUM CORPORATE ZIGZAG TIMELINE
+                                               Semua selector diawali .wbs-process / .wbs-* agar terisolasi.
+                                               Palet DapenBRK hanya berlaku di dalam .wbs-process.
+                                               ========================================================= */
+            .wbs-process {
+                --wp-navy: #16345C;
+                --wp-blue: #285581;
+                --wp-gold: #C7A45A;
+                --wp-light: #EAF2FC;
+                --wp-soft: #F5F8FC;
+                --wp-text: #526174;
+                --wp-ok: #16834A;
+                --wp-bad: #B91C1C;
+                position: relative;
+                isolation: isolate;
+                width: min(1320px, calc(100vw - 24px));
+                margin: 72px 0 0 50%;
+                transform: translateX(-50%);
+                padding: 52px 32px 44px;
+                border-radius: 28px;
+                overflow: hidden;
+                color: var(--wp-text);
+                background-color: #fff;
+                background-image: var(--wbs-bg, none);
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: right center;
+                border: 1px solid var(--wp-light);
+                box-shadow: 0 18px 50px rgba(22, 52, 92, .08)
+            }
+
+            .wbs-process .wbs-sr {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                margin: -1px;
+                padding: 0;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0
+            }
+
+            .wbs-process-head {
+                text-align: center;
+                max-width: 720px;
+                margin: 0 auto 52px
+            }
+
+            .wbs-process-head::before {
+                content: '';
+                display: block;
+                width: 58px;
+                height: 6px;
+                margin: 0 auto 18px;
+                border-radius: 6px;
+                background: linear-gradient(90deg, var(--wp-navy) 0 58%, var(--wp-gold) 58% 100%)
+            }
+
+            .wbs-process-title {
+                font-size: clamp(26px, 4vw, 38px);
+                font-weight: 800;
+                line-height: 1.2;
+                color: var(--wp-navy)
+            }
+
+            .wbs-process-sub {
+                margin-top: 10px;
+                font-size: 15px;
+                color: var(--wp-text)
+            }
+
+            .wbs-zigzag {
+                position: relative
+            }
+
+            .wbs-connector {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                pointer-events: none;
+                overflow: visible;
+                display: none
+            }
+
+            .wbs-conn-halo {
+                fill: none;
+                stroke: rgba(40, 85, 129, .14);
+                stroke-width: 8;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+            .wbs-conn-line {
+                fill: none;
+                stroke: var(--wp-navy);
+                stroke-width: 3;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+            .wbs-conn-line.is-yes {
+                stroke: var(--wp-ok)
+            }
+
+            .wbs-conn-dot {
+                fill: var(--wp-gold);
+                stroke: #fff;
+                stroke-width: 2;
+                opacity: 0
+            }
+
+            .wbs-conn-arrow {
+                fill: var(--wp-navy);
+                opacity: 0
+            }
+
+            .wbs-conn-arrow.is-yes {
+                fill: var(--wp-ok)
+            }
+
+            .wbs-yes-label {
+                display: none;
+                position: absolute;
+                z-index: 3;
+                transform: translate(-50%, -50%);
+                align-items: center;
+                gap: 4px;
+                padding: 3px 10px;
+                border-radius: 50px;
+                background: var(--wp-ok);
+                color: #fff;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: .05em;
+                border: 2px solid #fff;
+                box-shadow: 0 6px 14px rgba(22, 131, 74, .3);
+                opacity: 0;
+                transition: opacity .4s ease
+            }
+
+            .wbs-yes-label.is-on {
+                opacity: 1
+            }
+
+            .wbs-steps {
+                list-style: none;
+                position: relative;
+                z-index: 1;
+                margin: 0;
+                padding: 0
+            }
+
+            .wbs-step {
+                position: relative;
+                z-index: 1
+            }
+
+            /* ----- animasi masuk (hanya aktif jika JS berjalan) ----- */
+            .wbs-process.wbs-js .wbs-step {
+                opacity: 0;
+                transform: translateY(26px)
+            }
+
+            .wbs-process.wbs-js .wbs-step.is-visible {
+                opacity: 1;
+                transform: none;
+                transition: opacity .7s ease var(--d, 0s), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0s)
+            }
+
+            /* ----- kartu ----- */
+            .wbs-step-card {
+                position: relative;
+                padding: 30px 16px 18px;
+                text-align: center;
+                background: #fff;
+                border: 1px solid var(--wp-light);
+                border-radius: 20px;
+                box-shadow: 0 10px 28px rgba(22, 52, 92, .08);
+                transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease
+            }
+
+            .wbs-step-card:hover {
+                transform: translateY(-5px);
+                border-color: var(--wp-blue);
+                box-shadow: 0 18px 38px rgba(22, 52, 92, .15)
+            }
+
+            .wbs-step-number {
+                position: absolute;
+                top: -17px;
+                left: 16px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 52px;
+                height: 38px;
+                padding: 0 16px 0 14px;
+                border-radius: 12px 12px 12px 4px;
+                background: var(--wp-navy);
+                color: #fff;
+                font-size: 18px;
+                font-weight: 800;
+                letter-spacing: .02em;
+                box-shadow: 0 8px 16px rgba(22, 52, 92, .25)
+            }
+
+            .wbs-step-number::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 8px;
+                bottom: 8px;
+                width: 4px;
+                border-radius: 4px 0 0 4px;
+                background: var(--wp-gold)
+            }
+
+            .wbs-process.wbs-js .wbs-step-number {
+                opacity: 0;
+                transform: scale(.75)
+            }
+
+            .wbs-process.wbs-js .wbs-step.is-visible .wbs-step-number {
+                opacity: 1;
+                transform: none;
+                transition: opacity .5s ease calc(var(--d, 0s) + .25s), transform .5s ease-out calc(var(--d, 0s) + .25s)
+            }
+
+            .wbs-step-media {
+                width: 72px;
+                height: 72px;
+                margin: 4px auto 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 20px;
+                background: var(--wp-light);
+                color: var(--wp-navy);
+                font-size: 30px;
+                transition: transform .3s ease
+            }
+
+            .wbs-step-media.has-img {
+                background: transparent;
+                width: 84px;
+                height: 84px
+            }
+
+            .wbs-step-media img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain
+            }
+
+            .wbs-step-card:hover .wbs-step-media {
+                transform: scale(1.06)
+            }
+
+            .wbs-step-title {
+                font-size: 16px;
+                line-height: 1.3;
+                font-weight: 800;
+                color: var(--wp-navy)
+            }
+
+            .wbs-step-title::after {
+                content: '';
+                display: block;
+                width: 30px;
+                height: 3px;
+                margin: 8px auto 0;
+                border-radius: 3px;
+                background: var(--wp-gold)
+            }
+
+            .wbs-step-desc {
+                margin-top: 10px;
+                font-size: 13px;
+                line-height: 1.55;
+                color: var(--wp-text)
+            }
+
+            .wbs-step-chips {
+                list-style: none;
+                display: grid;
+                grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+                gap: 6px;
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid var(--wp-light)
+            }
+
+            .wbs-chip {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+                font-size: 10.5px;
+                font-weight: 700;
+                line-height: 1.25;
+                color: var(--wp-navy);
+                overflow-wrap: anywhere
+            }
+
+            .wbs-chip-icon {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: var(--wp-light);
+                color: var(--wp-blue);
+                font-size: 14px;
+                transition: transform .25s ease
+            }
+
+            .wbs-chip-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain
+            }
+
+            .wbs-chip:hover .wbs-chip-icon {
+                transform: scale(1.1)
+            }
+
+            .wbs-step-chips[data-count="1"] .wbs-chip {
+                flex-direction: row;
+                justify-content: center;
+                text-align: left;
+                font-size: 11.5px
+            }
+
+            /* ----- percabangan keputusan tahap 03 ----- */
+            .wbs-decision {
+                margin-top: 14px
+            }
+
+            .wbs-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 3px 11px;
+                border-radius: 50px;
+                color: #fff;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: .05em
+            }
+
+            .wbs-pill-yes {
+                background: var(--wp-ok)
+            }
+
+            .wbs-pill-no {
+                background: var(--wp-bad)
+            }
+
+            .wbs-branch-yes {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 10px 12px;
+                border-radius: 14px;
+                background: #effaf3;
+                border: 1px solid #bfe6cf;
+                color: #14532d;
+                font-size: 12px;
+                line-height: 1.45;
+                text-align: left
+            }
+
+            .wbs-branch-no {
+                position: relative;
+                margin-top: 6px;
+                padding-top: 52px
+            }
+
+            .wbs-branch-no .wbs-pill-no {
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1
+            }
+
+            .wbs-branch-no::before {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 22px;
+                height: 22px;
+                width: 2px;
+                margin-left: -1px;
+                background: var(--wp-bad);
+                transform-origin: top
+            }
+
+            .wbs-branch-no::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 42px;
+                margin-left: -5px;
+                border: 5px solid transparent;
+                border-top: 8px solid var(--wp-bad);
+                border-bottom: 0
+            }
+
+            .wbs-process.wbs-js .wbs-decision {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            .wbs-process.wbs-js .wbs-branch-no::before {
+                transform: scaleY(0)
+            }
+
+            .wbs-process.wbs-js .wbs-branch-no::after {
+                opacity: 0
+            }
+
+            .wbs-process.wbs-js .wbs-step.is-visible .wbs-decision {
+                opacity: 1;
+                transform: none;
+                transition: opacity .6s ease calc(var(--d, 0s) + .55s), transform .6s ease calc(var(--d, 0s) + .55s)
+            }
+
+            .wbs-process.wbs-js .wbs-step.is-visible .wbs-branch-no::before {
+                transform: scaleY(1);
+                transition: transform .45s ease calc(var(--d, 0s) + 1s)
+            }
+
+            .wbs-process.wbs-js .wbs-step.is-visible .wbs-branch-no::after {
+                opacity: 1;
+                transition: opacity .3s ease calc(var(--d, 0s) + 1.4s)
+            }
+
+            .wbs-reject {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                padding: 11px 12px;
+                border-radius: 14px;
+                background: #fef2f2;
+                border: 1px solid #f5b5b5;
+                color: #7f1d1d;
+                font-size: 12px;
+                line-height: 1.45;
+                text-align: left
+            }
+
+            .wbs-reject-icon {
+                flex-shrink: 0;
+                margin-top: 1px;
+                font-size: 20px;
+                color: var(--wp-bad)
+            }
+
+            .wbs-reject strong {
+                display: block;
+                font-size: 13px;
+                color: var(--wp-bad)
+            }
+
+            /* ----- trust indicators ----- */
+            .wbs-trust-indicators {
+                list-style: none;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                max-width: 900px;
+                margin: 56px auto 0;
+                padding: 0;
+                background: #fff;
+                border: 1px solid var(--wp-light);
+                border-radius: 18px;
+                box-shadow: 0 10px 28px rgba(22, 52, 92, .08)
+            }
+
+            .wbs-trust-indicators li {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding: 18px 16px;
+                font-size: 14.5px;
+                font-weight: 700;
+                color: var(--wp-navy)
+            }
+
+            .wbs-trust-indicators li+li {
+                border-left: 1px solid var(--wp-light)
+            }
+
+            .wbs-trust-icon {
+                width: 40px;
+                height: 40px;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: var(--wp-light);
+                color: var(--wp-blue);
+                font-size: 17px
+            }
+
+            /* ===== Tablet & mobile: garis tengah/kiri + kartu bergantian ===== */
+            @media (max-width: 1279px) {
+                .wbs-process {
+                    background-size: 100% auto;
+                    background-position: right top
+                }
+
+                .wbs-steps {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    column-gap: 56px;
+                    row-gap: 34px;
+                    padding: 8px 0
+                }
+
+                .wbs-steps::before,
+                .wbs-steps::after {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    top: 0;
+                    bottom: 0;
+                    width: 3px;
+                    margin-left: -1.5px;
+                    border-radius: 3px
+                }
+
+                .wbs-steps::before {
+                    background: rgba(40, 85, 129, .18)
+                }
+
+                .wbs-steps::after {
+                    z-index: 0;
+                    background: linear-gradient(var(--wp-navy), var(--wp-blue));
+                    transform-origin: top;
+                    transform: scaleY(var(--wbs-p, 1))
+                }
+
+                .wbs-step:nth-child(odd) {
+                    grid-column: 1
+                }
+
+                .wbs-step:nth-child(even) {
+                    grid-column: 2
+                }
+
+                .wbs-step:nth-child(1) {
+                    grid-row: 1
+                }
+
+                .wbs-step:nth-child(2) {
+                    grid-row: 2
+                }
+
+                .wbs-step:nth-child(3) {
+                    grid-row: 3
+                }
+
+                .wbs-step:nth-child(4) {
+                    grid-row: 4
+                }
+
+                .wbs-step:nth-child(5) {
+                    grid-row: 5
+                }
+
+                .wbs-step:nth-child(n+2) {
+                    margin-top: -40px
+                }
+
+                .wbs-step::before,
+                .wbs-step::after {
+                    content: '';
+                    position: absolute;
+                    pointer-events: none
+                }
+
+                .wbs-step::before {
+                    top: 63px;
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 50%;
+                    background: #fff;
+                    border: 3px solid var(--wp-navy);
+                    z-index: 2
+                }
+
+                .wbs-step::after {
+                    top: 69px;
+                    width: 28px;
+                    height: 2px;
+                    background: var(--wp-gold)
+                }
+
+                .wbs-step:nth-child(odd)::before {
+                    right: -35px
+                }
+
+                .wbs-step:nth-child(odd)::after {
+                    right: -28px
+                }
+
+                .wbs-step:nth-child(even)::before {
+                    left: -35px
+                }
+
+                .wbs-step:nth-child(even)::after {
+                    left: -28px
+                }
+
+                .wbs-step-card {
+                    padding-top: 32px
+                }
+
+                .wbs-step-desc {
+                    font-size: 13.5px
+                }
+
+                .wbs-step-chips {
+                    --chip-w: 60px
+                }
+
+                .wbs-chip {
+                    font-size: 11px
                 }
             }
 
-            /* Jaminan & Kontak */
+            /* ===== Mobile: vertical timeline dirancang khusus ===== */
+            @media (max-width: 767px) {
+                .wbs-process {
+                    padding: 36px 14px 32px;
+                    border-radius: 22px;
+                    margin-top: 48px
+                }
+
+                .wbs-process-head {
+                    margin-bottom: 40px
+                }
+
+                .wbs-steps {
+                    grid-template-columns: minmax(0, 1fr);
+                    row-gap: 34px;
+                    padding: 8px 0 8px 40px
+                }
+
+                .wbs-steps::before,
+                .wbs-steps::after {
+                    left: 14px
+                }
+
+                .wbs-step:nth-child(n) {
+                    grid-column: 1;
+                    grid-row: auto;
+                    margin-top: 0
+                }
+
+                .wbs-step:nth-child(n)::before {
+                    right: auto;
+                    left: -33px
+                }
+
+                .wbs-step:nth-child(n)::after {
+                    right: auto;
+                    left: -19px;
+                    width: 19px
+                }
+
+                .wbs-step-title {
+                    font-size: 16.5px
+                }
+
+                .wbs-trust-indicators {
+                    grid-template-columns: minmax(0, 1fr);
+                    margin-top: 40px
+                }
+
+                .wbs-trust-indicators li {
+                    justify-content: flex-start;
+                    padding: 14px 18px
+                }
+
+                .wbs-trust-indicators li+li {
+                    border-left: 0;
+                    border-top: 1px solid var(--wp-light)
+                }
+            }
+
+            /* ===== Desktop: zigzag 5 kolom + konektor SVG melengkung ===== */
+            @media (min-width: 1280px) {
+                .wbs-steps {
+                    display: grid;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    column-gap: 48px;
+                    align-items: start;
+                    padding: 0
+                }
+
+                .wbs-step:nth-child(n) {
+                    grid-column: auto;
+                    grid-row: 1;
+                    margin-top: 0
+                }
+
+                .wbs-step:nth-child(even) {
+                    margin-top: 96px
+                }
+
+                .wbs-connector {
+                    display: block
+                }
+
+                .wbs-yes-label {
+                    display: inline-flex
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+
+                .wbs-process *,
+                .wbs-process *::before,
+                .wbs-process *::after {
+                    transition: none !important;
+                    animation: none !important
+                }
+
+                .wbs-process.wbs-js .wbs-step,
+                .wbs-process.wbs-js .wbs-step-number,
+                .wbs-process.wbs-js .wbs-decision {
+                    opacity: 1 !important;
+                    transform: none !important
+                }
+
+                .wbs-process.wbs-js .wbs-branch-no::before {
+                    transform: scaleY(1) !important
+                }
+
+                .wbs-process.wbs-js .wbs-branch-no::after {
+                    opacity: 1 !important
+                }
+            }
+
+            /* ===== Jaminan & Kontak ===== */
             .safe-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1257,7 +1796,6 @@
                 border-top: 1px dashed var(--line)
             }
 
-            /* ===== Peringatan wajib pilih Anonim/Non-Anonim ===== */
             .anonim-warn {
                 display: none;
                 align-items: center;
@@ -1323,7 +1861,7 @@
                 color: #fff
             }
 
-            /* ===== Bukti pendukung (upload multi-file) ===== */
+            /* ===== Bukti pendukung ===== */
             .bukti-drop {
                 display: flex;
                 flex-direction: column;
@@ -1425,7 +1963,6 @@
                 color: #fff
             }
 
-            /* ===== Review: daftar terlapor & bukti ===== */
             .rv-terlapor-item {
                 padding: 10px 0;
                 border-bottom: 1px dashed var(--line)
@@ -2039,9 +2576,245 @@
                 }
 
                 .reveal {
-                    opacity: 1;
-                    transform: none
+                    opacity: 1 !important;
+                    transform: none !important
                 }
+            }
+
+            /* ===== Tombol header: Unduh Formulir & Bantuan/Kontak ===== */
+            .main-nav .nav-link.nav-download,
+            .main-nav .nav-link.nav-kontak {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                margin-left: 10px;
+                padding: 9px 18px;
+                border-radius: 999px;
+                font-size: 0.88rem;
+                font-weight: 600;
+                letter-spacing: 0.2px;
+                white-space: nowrap;
+                /* mencegah teks turun ke baris kedua */
+                border: 1.5px solid transparent;
+                box-shadow: none;
+                transition: transform .25s ease, box-shadow .25s ease,
+                    background .25s ease, color .25s ease, border-color .25s ease;
+            }
+
+            .main-nav .nav-link.nav-download i,
+            .main-nav .nav-link.nav-kontak i {
+                font-size: 0.85em;
+                transition: transform .25s ease;
+            }
+
+            /* Unduh Formulir: aksen utama (gradien oranye) */
+            .main-nav .nav-link.nav-download {
+                background: linear-gradient(135deg, #ea5a0c, #f59e0b);
+                color: #fff !important;
+                box-shadow: 0 4px 14px rgba(234, 90, 12, .28);
+            }
+
+            .main-nav .nav-link.nav-download:hover {
+                background: linear-gradient(135deg, #ea5a0c, #f59e0b);
+                color: #fff !important;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(234, 90, 12, .38);
+            }
+
+            .main-nav .nav-link.nav-download:hover i {
+                transform: translateY(2px);
+                /* ikon download "turun" saat hover */
+            }
+
+            /* Bantuan/Kontak: kaca transparan + garis tipis */
+            .main-nav .nav-link.nav-kontak {
+                background: rgba(255, 255, 255, .12);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+                border-color: rgba(255, 255, 255, .55);
+                color: #fff !important;
+            }
+
+            .main-nav .nav-link.nav-kontak:hover {
+                background: #fff;
+                border-color: #fff;
+                color: #b45309 !important;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+            }
+
+            .main-nav .nav-link.nav-kontak:hover i {
+                transform: rotate(-15deg);
+                /* ikon telepon sedikit miring */
+            }
+
+            /* Saat header sudah putih setelah scroll */
+            .main-header.scrolled .main-nav .nav-link.nav-kontak {
+                background: transparent;
+                border-color: rgba(30, 60, 114, .35);
+                color: #1e3c72 !important;
+            }
+
+            .main-header.scrolled .main-nav .nav-link.nav-kontak:hover {
+                background: #1e3c72;
+                border-color: #1e3c72;
+                color: #fff !important;
+            }
+
+            /* Layar sedang: perkecil sedikit biar tidak sesak */
+            @media (max-width: 1200px) {
+
+                .main-nav .nav-link.nav-download,
+                .main-nav .nav-link.nav-kontak {
+                    padding: 8px 14px;
+                    font-size: 0.82rem;
+                }
+            }
+
+            /* Menu mobile: tombol penuh selebar menu */
+            .mobile-nav .nav-download,
+            .mobile-nav .nav-kontak {
+                margin: 6px 0 0;
+                justify-content: center;
+                white-space: nowrap;
+            }
+
+            /* ===== Header: tata letak ringkas ===== */
+            .main-header .container {
+                max-width: 100%;
+                padding-left: 28px;
+                padding-right: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .main-nav {
+                display: flex;
+                align-items: center;
+                flex-wrap: nowrap;
+                gap: 4px;
+                min-width: 0;
+            }
+
+            .main-nav .nav-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+            }
+
+            /* ===== Tombol Unduh Formulir & Bantuan/Kontak ===== */
+            .main-nav .nav-link.nav-download,
+            .main-nav .nav-link.nav-kontak {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                margin-left: 6px;
+                padding: 8px 16px;
+                border-radius: 999px;
+                font-size: 0.86rem;
+                font-weight: 600;
+                white-space: nowrap;
+                border: 1.5px solid transparent;
+                transition: transform .25s ease, box-shadow .25s ease, filter .25s ease,
+                    background-color .25s ease, color .25s ease, border-color .25s ease;
+            }
+
+            /* matikan garis bawah / latar putih bawaan .nav-link */
+            .main-nav .nav-link.nav-download::after,
+            .main-nav .nav-link.nav-kontak::after,
+            .main-nav .nav-link.nav-download::before,
+            .main-nav .nav-link.nav-kontak::before {
+                display: none !important;
+                content: none !important;
+            }
+
+            /* Unduh Formulir (oranye) */
+            .main-nav .nav-link.nav-download,
+            .main-nav .nav-link.nav-download:hover,
+            .main-nav .nav-link.nav-download:focus,
+            .main-nav .nav-link.nav-download:active {
+                background: linear-gradient(135deg, #ea5a0c, #f59e0b) !important;
+                color: #fff !important;
+                box-shadow: 0 4px 14px rgba(234, 90, 12, .30) !important;
+            }
+
+            .main-nav .nav-link.nav-download:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.08);
+                box-shadow: 0 8px 20px rgba(234, 90, 12, .40) !important;
+            }
+
+            /* Bantuan/Kontak (kaca transparan) */
+            .main-nav .nav-link.nav-kontak {
+                background: rgba(255, 255, 255, .14) !important;
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+                border-color: rgba(255, 255, 255, .6);
+                color: #fff !important;
+                box-shadow: none !important;
+            }
+
+            .main-nav .nav-link.nav-kontak:hover,
+            .main-nav .nav-link.nav-kontak:focus {
+                background: #fff !important;
+                border-color: #fff;
+                color: #b45309 !important;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, .18) !important;
+            }
+
+            /* Header putih setelah scroll */
+            .main-header.scrolled .main-nav .nav-link.nav-kontak {
+                background: transparent !important;
+                border-color: rgba(30, 60, 114, .4);
+                color: #1e3c72 !important;
+            }
+
+            .main-header.scrolled .main-nav .nav-link.nav-kontak:hover {
+                background: #1e3c72 !important;
+                border-color: #1e3c72;
+                color: #fff !important;
+            }
+
+            /* Layar menengah: lebih rapat supaya tidak terpotong */
+            @media (max-width: 1400px) {
+                .main-nav .nav-link {
+                    padding: 7px 9px;
+                    font-size: 0.85rem;
+                }
+
+                .main-nav .nav-link.nav-download,
+                .main-nav .nav-link.nav-kontak {
+                    padding: 7px 13px;
+                    font-size: 0.8rem;
+                    margin-left: 4px;
+                }
+
+                .logo-secondary {
+                    height: 38px;
+                }
+            }
+
+            @media (max-width: 1200px) {
+                .main-nav .nav-link {
+                    padding: 6px 7px;
+                    font-size: 0.8rem;
+                }
+
+                .main-nav .nav-link.nav-kontak span {
+                    display: none;
+                }
+
+                /* tinggal ikon bila sempit */
+            }
+
+            /* Menu mobile */
+            .mobile-nav .nav-download,
+            .mobile-nav .nav-kontak {
+                margin: 6px 0 0;
+                justify-content: center;
             }
         </style>
     </head>
@@ -2073,11 +2846,14 @@
                     <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
                     <a href="{{ route('wbs.index') }}"
                         class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
-                    <a href="{{ route('formulir') }}" class="nav-link nav-download"><i class="fas fa-download"></i> Unduh
-                        Formulir</a>
-                    <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak"><i class="fas fa-phone-alt"></i>
-                        Bantuan/Kontak</a>
+                    <a href="{{ route('formulir') }}" class="nav-link nav-download">
+                        <i class="fas fa-download"></i> Unduh Formulir
+                    </a>
+                    <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak">
+                        <i class="fas fa-phone-alt"></i> Bantuan/Kontak
+                    </a>
                 </nav>
+
                 <div class="mobile-nav" id="mobileNav">
                     <a href="{{ url('/') }}" class="nav-link">Beranda</a>
                     <a href="{{ url('/profile') }}" class="nav-link">Profil</a>
@@ -2086,10 +2862,12 @@
                     <a href="{{ url('/warta') }}" class="nav-link">Warta</a>
                     <a href="{{ route('wbs.index') }}"
                         class="nav-link {{ request()->routeIs('wbs.*') ? 'active' : '' }}">WBS</a>
-                    <a href="{{ route('formulir') }}" class="nav-link nav-download"><i class="fas fa-download"></i> Unduh
-                        Formulir</a>
-                    <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak"><i class="fas fa-phone-alt"></i>
-                        Bantuan/Kontak</a>
+                    <a href="{{ route('formulir') }}" class="nav-link nav-download">
+                        <i class="fas fa-download"></i> Unduh Formulir
+                    </a>
+                    <a href="{{ route('Pengaduan') }}" class="nav-link nav-kontak">
+                        <i class="fas fa-phone-alt"></i> Bantuan/Kontak
+                    </a>
                 </div>
                 <div class="header-actions"><button class="mobile-menu-btn"><i class="fas fa-bars"></i></button></div>
             </div>
@@ -2161,39 +2939,6 @@
                                     Fraud Bagi Lembaga Jasa Keuangan.</small>
                             </div>
 
-                            <h3 class="block-title reveal">Alur Tahapan Whistleblowing System</h3>
-                            <div class="scroll-hint"><i class="fas fa-angles-down"></i></div>
-                            <div class="spy" id="spyFlow">
-                                <div class="spy-rail"><i class="spy-fill"></i></div>
-                                <div class="spy-item">
-                                    <div class="spy-dot">01</div>
-                                    <div class="spy-card"><i class="fas fa-pen-to-square bgi"></i><span
-                                            class="spy-tag">Tahap 1</span>
-                                        <h4>Input Laporan</h4>
-                                        <p>Melaporkan dugaan fraud/pelanggaran melalui form yang telah disediakan pada
-                                            sarana WBS.</p>
-                                    </div>
-                                </div>
-                                <div class="spy-item">
-                                    <div class="spy-dot">02</div>
-                                    <div class="spy-card"><i class="fas fa-clipboard-check bgi"></i><span
-                                            class="spy-tag">Tahap 2</span>
-                                        <h4>Validasi Laporan</h4>
-                                        <p>Tim Anti Fraud melakukan validasi/pemeriksaan serta menindaklanjuti laporan yang
-                                            masuk.</p>
-                                    </div>
-                                </div>
-                                <div class="spy-item">
-                                    <div class="spy-dot">03</div>
-                                    <div class="spy-card"><i class="fas fa-circle-check bgi"></i><span
-                                            class="spy-tag">Tahap 3</span>
-                                        <h4>Laporan Selesai</h4>
-                                        <p>Laporan telah ditindaklanjuti dan pelapor dapat melihat status laporan tersebut.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
                             <h3 class="block-title reveal">Kategori Pengaduan <span
                                     class="spy-count">{{ count($kategoriPengaduan) }} kategori</span></h3>
                             <div class="scroll-hint"><i class="fas fa-angles-down"></i>
@@ -2227,86 +2972,224 @@
                                 </div>
                             </div>
 
-                            {{-- ===== PROSEDUR PELAPORAN WBS (alur zig-zag) ===== --}}
-                            <h3 class="block-title reveal">Prosedur Penanganan Laporan <span class="spy-count">6
-                                    tahap</span></h3>
-                            <p class="h-sub" style="margin-top:-14px;">Alur laporan dari pelapor hingga eksekusi sanksi
-                            </p>
+                            {{-- =====================================================================
+                                 PROSEDUR PELAPORAN WBS — PREMIUM CORPORATE ZIGZAG TIMELINE
+                                 Aset dicari lebih dulu di public/image/wbs/. Jika file tidak ada,
+                                 otomatis memakai ikon Font Awesome (tidak ada path yang diasumsikan).
+                                 ===================================================================== --}}
+                            @php
+                                // Mengembalikan URL asset() untuk file pertama yang benar-benar ada, atau null.
+                                $asset = function (array $candidates) {
+                                    foreach ($candidates as $rel) {
+                                        if (file_exists(public_path($rel))) {
+                                            return asset($rel);
+                                        }
+                                    }
+                                    return null;
+                                };
 
-                            <div class="zig-wrap reveal" id="zigWrap">
-                                <svg class="zig-svg" id="zigSvg" preserveAspectRatio="none">
-                                    <path id="zigPath"></path>
-                                </svg>
+                                $wbsBackground = $asset([
+                                    'image/wbs/background-dapenbrk.png',
+                                    'image/background-dapenbrk.png',
+                                ]);
 
-                                <div class="zig-item L" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">1</span><img
-                                            src="{{ asset('image/registrasi.jpg') }}" alt="Penerimaan &amp; Registrasi"
-                                            loading="lazy" onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Penerimaan &amp; Registrasi</h4>
-                                        <p>Laporan dicatat &amp; diregistrasi Tim WBS.</p>
-                                        <span class="zig-tag"><i class="fas fa-ticket"></i> Terbit nomor tiket ke
-                                            pelapor</span>
-                                    </div>
+                                $prosedur = [
+                                    [
+                                        'img' => ['image/step-01-report-submission.png'],
+                                        'fa' => 'fa-envelope-circle-check',
+                                        'title' => 'Penyampaian Laporan oleh Pelapor',
+                                        'desc' =>
+                                            'Pelapor (karyawan/eksternal) mengirim pengaduan melalui kanal resmi WBS.',
+                                        'chips' => [
+                                            [
+                                                ['image/wbs/icon-email.png', 'image/ic-email.png'],
+                                                'Email',
+                                                'fa-envelope',
+                                            ],
+                                            [
+                                                ['image/wbs/icon-online-form.png', 'image/ic-formulir.png'],
+                                                'Formulir Online',
+                                                'fa-file-lines',
+                                            ],
+                                            [
+                                                ['image/wbs/icon-hotline.png', 'image/ic-hotline.png'],
+                                                'Hotline',
+                                                'fa-phone',
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'img' => ['image/step-02-report-registration.png'],
+                                        'fa' => 'fa-clipboard-list',
+                                        'title' => 'Penerimaan & Registrasi Laporan',
+                                        'desc' =>
+                                            'Tim Pengelola WBS/Tim Anti Fraud mencatat dan meregistrasi laporan, lalu menerbitkan nomor tiket untuk pelapor.',
+                                        'chips' => [
+                                            [
+                                                ['image/wbs/icon-ticket.png', 'image/ic-kode.png'],
+                                                'Nomor Tiket Pengaduan',
+                                                'fa-ticket',
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'img' => ['image/step-03-initial-verification.png'],
+                                        'fa' => 'fa-magnifying-glass-chart',
+                                        'title' => 'Verifikasi Awal & Penelaahan',
+                                        'desc' =>
+                                            'Evaluasi bukti dan indikasi pelanggaran. Tentukan kelayakan laporan.',
+                                        'chips' => [
+                                            [
+                                                ['image/wbs/icon-document-check.png', 'image/ic-cek.png'],
+                                                'Cek Kelengkapan Data',
+                                                'fa-clipboard-check',
+                                            ],
+                                        ],
+                                        'branch' => true,
+                                    ],
+                                    [
+                                        'img' => ['image/step-04-special-investigation.png'],
+                                        'fa' => 'fa-user-secret',
+                                        'title' => 'Audit Investigasi Khusus',
+                                        'desc' =>
+                                            'Penugasan tim investigasi independen: pemeriksaan mendalam dan pengumpulan bukti.',
+                                        'chips' => [
+                                            [
+                                                ['image/wbs/icon-witnesses.png', 'image/ic-wawancara.png'],
+                                                'Wawancara Saksi',
+                                                'fa-users',
+                                            ],
+                                            [
+                                                ['image/wbs/icon-document-analysis.png', 'image/ic-dokumen.png'],
+                                                'Analisis Dokumen',
+                                                'fa-file-circle-check',
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'img' => ['image/step-05-results-followup.png'],
+                                        'fa' => 'fa-gavel',
+                                        'title' => 'Pelaporan Hasil & Tindak Lanjut',
+                                        'desc' =>
+                                            'LHI dan rekomendasi sanksi disampaikan kepada Pengurus dan Dewan Pengawas. Keputusan, eksekusi sanksi, dan pelaporan insiden ke OJK (POJK 12/2024).',
+                                        'chips' => [
+                                            [
+                                                ['image/wbs/icon-justice-scales.png', 'image/ic-sanksi.png'],
+                                                'Sanksi Disiplin',
+                                                'fa-scale-balanced',
+                                            ],
+                                            [
+                                                ['image/wbs/icon-gavel.png', 'image/ic-hukum.png'],
+                                                'Pelaporan Hukum',
+                                                'fa-gavel',
+                                            ],
+                                            [
+                                                ['image/wbs/icon-settings.png', 'image/ic-sistem.png'],
+                                                'Perbaikan Sistem',
+                                                'fa-gear',
+                                            ],
+                                        ],
+                                    ],
+                                ];
+                            @endphp
+
+                            <section class="wbs-process" id="wbsProcess" aria-labelledby="wbsProcessTitle"
+                                @if ($wbsBackground) style="--wbs-bg:url('{{ $wbsBackground }}')" @endif>
+
+                                <div class="wbs-process-head">
+                                    <h3 class="wbs-process-title" id="wbsProcessTitle">Prosedur Pelaporan WBS</h3>
+                                    <p class="wbs-process-sub">Mekanisme pelaporan fraud &amp; pelanggaran yang aman
+                                        &amp; terpercaya</p>
                                 </div>
-                                <div class="zig-item R" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">2</span><img
-                                            src="{{ asset('image/verifikasi.jpg') }}" alt="Verifikasi Awal"
-                                            loading="lazy" onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Verifikasi Awal</h4>
-                                        <p>Menilai kelayakan &amp; kecukupan bukti laporan.</p>
 
-                                    </div>
+                                <div class="wbs-zigzag" id="wbsZigzag">
+                                    <svg class="wbs-connector" id="wbsConnector" aria-hidden="true"
+                                        focusable="false"></svg>
+                                    <span class="wbs-yes-label" id="wbsYesLabel" aria-hidden="true"><i
+                                            class="fas fa-check"></i> YA</span>
+
+                                    <ol class="wbs-steps">
+                                        @foreach ($prosedur as $i => $p)
+                                            @php $illus = $asset($p['img']); @endphp
+                                            <li class="wbs-step" data-wbs-step="{{ $i }}"
+                                                style="--i:{{ $i }}">
+                                                <article class="wbs-step-card">
+                                                    <span class="wbs-step-number"
+                                                        aria-hidden="true">{{ sprintf('%02d', $i + 1) }}</span>
+
+                                                    <div class="wbs-step-media {{ $illus ? 'has-img' : '' }}">
+                                                        @if ($illus)
+                                                            <img src="{{ $illus }}"
+                                                                alt="Ilustrasi {{ $p['title'] }}" loading="lazy"
+                                                                draggable="false">
+                                                        @else
+                                                            <i class="fas {{ $p['fa'] }}" aria-hidden="true"></i>
+                                                        @endif
+                                                    </div>
+
+                                                    <h4 class="wbs-step-title"><span class="wbs-sr">Tahap
+                                                            {{ $i + 1 }}: </span>{{ $p['title'] }}</h4>
+                                                    <p class="wbs-step-desc">{{ $p['desc'] }}</p>
+
+                                                    <ul class="wbs-step-chips" style="--n:{{ count($p['chips']) }}"
+                                                        data-count="{{ count($p['chips']) }}">
+                                                        @foreach ($p['chips'] as $c)
+                                                            @php $chipImg = $asset($c[0]); @endphp
+                                                            <li class="wbs-chip">
+                                                                <span class="wbs-chip-icon">
+                                                                    @if ($chipImg)
+                                                                        <img src="{{ $chipImg }}" alt=""
+                                                                            loading="lazy" draggable="false">
+                                                                    @else
+                                                                        <i class="fas {{ $c[2] }}"
+                                                                            aria-hidden="true"></i>
+                                                                    @endif
+                                                                </span>
+                                                                <span>{{ $c[1] }}</span>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                </article>
+
+                                                @if (!empty($p['branch']))
+                                                    <div class="wbs-decision" role="group"
+                                                        aria-label="Percabangan keputusan tahap 03: ya atau tidak">
+                                                        <div class="wbs-branch wbs-branch-yes">
+                                                            <span class="wbs-pill wbs-pill-yes"><i class="fas fa-check"
+                                                                    aria-hidden="true"></i> YA</span>
+                                                            <span>Laporan dinyatakan layak dan dilanjutkan ke tahap Audit
+                                                                Investigasi Khusus.</span>
+                                                        </div>
+                                                        <div class="wbs-branch wbs-branch-no">
+                                                            <span class="wbs-pill wbs-pill-no"><i class="fas fa-xmark"
+                                                                    aria-hidden="true"></i> TIDAK</span>
+                                                            <div class="wbs-reject">
+                                                                <i class="fas fa-circle-xmark wbs-reject-icon"
+                                                                    aria-hidden="true"></i>
+                                                                <div>
+                                                                    <strong>Ditolak / Diarsipkan</strong>
+                                                                    Laporan ditolak atau diarsipkan karena tidak layak,
+                                                                    bukan fraud, atau kurang bukti. Notifikasi dikirim
+                                                                    kepada pelapor.
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ol>
                                 </div>
 
-                                <div class="zig-branch">
-                                    <div class="zig-mini no"><i class="fas fa-xmark"></i> Tidak layak / kurang bukti →
-                                        Ditolak/diarsipkan</div>
-                                    <div class="zig-mini yes"><i class="fas fa-check"></i> Layak ditindaklanjuti</div>
-                                </div>
-
-                                <div class="zig-item L" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">3</span><img
-                                            src="{{ asset('image/investigasi.jpg') }}" alt="Audit Investigasi"
-                                            loading="lazy" onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Audit Investigasi</h4>
-                                        <p>Tim melaksanakan audit investigasi khusus.</p>
-
-                                    </div>
-                                </div>
-                                <div class="zig-item R" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">4</span><img
-                                            src="{{ asset('image/lhi.jpg') }}" alt="Penyusunan LHI" loading="lazy"
-                                            onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Penyusunan LHI</h4>
-                                        <p>LHI &amp; rekomendasi sanksi disusun.</p>
-
-                                    </div>
-                                </div>
-                                <div class="zig-item L" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">5</span><img
-                                            src="{{ asset('image/rekomendasi.jpg') }}" alt="Penyampaian Rekomendasi"
-                                            loading="lazy" onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Penyampaian Rekomendasi</h4>
-                                        <p>Disampaikan ke Pengurus &amp; Dewan Pengawas.</p>
-
-                                    </div>
-                                </div>
-                                <div class="zig-item R" data-zig>
-                                    <div class="zig-dot"><span class="zig-num">6</span><img
-                                            src="{{ asset('image/keputusan.jpg') }}" alt="Keputusan &amp; Eksekusi"
-                                            loading="lazy" onerror="this.style.display='none'"></div>
-                                    <div class="zig-card">
-                                        <h4>Keputusan &amp; Eksekusi</h4>
-                                        <p>Sanksi dieksekusi, insiden dilaporkan ke OJK.</p>
-
-                                    </div>
-                                </div>
-                            </div>
+                                <ul class="wbs-trust-indicators reveal" aria-label="Jaminan pelapor">
+                                    <li><span class="wbs-trust-icon"><i class="fas fa-user-shield"
+                                                aria-hidden="true"></i></span> Identitas Pelapor Terjamin</li>
+                                    <li><span class="wbs-trust-icon"><i class="fas fa-shield-halved"
+                                                aria-hidden="true"></i></span> Pelapor Dilindungi</li>
+                                    <li><span class="wbs-trust-icon"><i class="fas fa-handshake"
+                                                aria-hidden="true"></i></span> Tanpa Balas Dendam</li>
+                                </ul>
+                            </section>
 
                             <h3 class="block-title reveal">Contact Person</h3>
                             <div class="contact-grid reveal">
@@ -2653,6 +3536,7 @@
                     $('#' + tabName).classList.add('active');
                     moveTabBg();
                     window.updateSpy && requestAnimationFrame(window.updateSpy);
+                    window.updateWbsProcess && requestAnimationFrame(window.updateWbsProcess);
                 }
 
                 function goTab(name) {
@@ -3248,14 +4132,14 @@
 
             <script>
                 (function() {
-                    const sec = document.querySelector('.contact-hero'),
-                        bg = sec && sec.querySelector('.cbg');
+                    const contactSec = document.querySelector('.contact-hero'),
+                        bg = contactSec && contactSec.querySelector('.cbg');
                     if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                     let tick = false;
 
                     function move() {
                         tick = false;
-                        const r = sec.getBoundingClientRect();
+                        const r = contactSec.getBoundingClientRect();
                         if (r.bottom < 0 || r.top > innerHeight) return;
                         const p = (r.top + r.height / 2) - innerHeight / 2;
                         const max = r.height * 0.2;
@@ -3277,22 +4161,198 @@
                 })();
             </script>
 
+            {{-- ===== Animasi: Prosedur Pelaporan WBS (zigzag timeline) ===== --}}
             <script>
                 (function() {
-                    const items = document.querySelectorAll('.zig-item');
-                    const io = 'IntersectionObserver' in window ?
-                        new IntersectionObserver(entries => {
-                            entries.forEach(en => {
-                                if (en.isIntersecting) {
-                                    en.target.classList.add('in');
-                                    io.unobserve(en.target);
-                                }
+                    const root = document.getElementById('wbsProcess');
+                    if (!root) return;
+
+                    const zig = document.getElementById('wbsZigzag');
+                    const svg = document.getElementById('wbsConnector');
+                    const yesLabel = document.getElementById('wbsYesLabel');
+                    const steps = Array.from(root.querySelectorAll('.wbs-step'));
+                    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const desktop = matchMedia('(min-width: 1280px)');
+                    const NS = 'http://www.w3.org/2000/svg';
+                    const ANCHOR = 78; // tinggi titik sambung dari tepi atas kartu (px)
+                    const YES_SEG = 2; // segmen tahap 03 -> 04 (jalur YA)
+
+                    const drawn = steps.map(() => false);
+                    let segs = [];
+
+                    root.classList.add('wbs-js');
+
+                    /* ---------- Bangun konektor SVG (hanya desktop) ---------- */
+                    function build() {
+                        const W = zig.offsetWidth,
+                            H = zig.offsetHeight;
+                        svg.innerHTML = '';
+                        segs = [];
+                        if (!desktop.matches || !W) return;
+
+                        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+                        svg.setAttribute('width', W);
+                        svg.setAttribute('height', H);
+
+                        const pts = steps.map(li => {
+                            const c = li.querySelector('.wbs-step-card');
+                            const l = li.offsetLeft + c.offsetLeft;
+                            return {
+                                l: l,
+                                r: l + c.offsetWidth,
+                                y: li.offsetTop + c.offsetTop + ANCHOR
+                            };
+                        });
+
+                        for (let i = 0; i < steps.length - 1; i++) {
+                            const a = pts[i],
+                                b = pts[i + 1];
+                            const x1 = a.r + 1,
+                                y1 = a.y,
+                                x2 = b.l - 10,
+                                y2 = b.y;
+                            const dx = (x2 - x1) * 0.55;
+                            const d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + dx) + ' ' + y1 + ', ' + (x2 - dx) + ' ' + y2 +
+                                ', ' + x2 + ' ' + y2;
+                            const yes = i === YES_SEG;
+
+                            const halo = document.createElementNS(NS, 'path');
+                            halo.setAttribute('class', 'wbs-conn-halo');
+                            halo.setAttribute('d', d);
+                            const line = document.createElementNS(NS, 'path');
+                            line.setAttribute('class', 'wbs-conn-line' + (yes ? ' is-yes' : ''));
+                            line.setAttribute('d', d);
+                            const dot = document.createElementNS(NS, 'circle');
+                            dot.setAttribute('class', 'wbs-conn-dot');
+                            dot.setAttribute('cx', x1);
+                            dot.setAttribute('cy', y1);
+                            dot.setAttribute('r', 5);
+                            const arrow = document.createElementNS(NS, 'polygon');
+                            arrow.setAttribute('class', 'wbs-conn-arrow' + (yes ? ' is-yes' : ''));
+                            arrow.setAttribute('points', (b.l - 12) + ',' + (y2 - 6) + ' ' + (b.l - 2) + ',' + y2 + ' ' + (
+                                b.l - 12) + ',' + (y2 + 6));
+
+                            svg.append(halo, line, dot, arrow);
+
+                            const paths = [halo, line];
+                            paths.forEach(p => {
+                                const len = p.getTotalLength();
+                                p.style.strokeDasharray = len;
+                                p.style.strokeDashoffset = drawn[i] ? 0 : len;
                             });
+                            if (drawn[i]) {
+                                dot.style.opacity = 1;
+                                arrow.style.opacity = 1;
+                            }
+                            segs[i] = {
+                                paths: paths,
+                                dot: dot,
+                                arrow: arrow
+                            };
+
+                            if (yes && yesLabel) {
+                                yesLabel.style.left = ((x1 + x2) / 2) + 'px';
+                                yesLabel.style.top = ((y1 + y2) / 2) + 'px';
+                                yesLabel.classList.toggle('is-on', !!drawn[i]);
+                            }
+                        }
+                    }
+
+                    /* ---------- Gambar satu segmen dengan animasi ---------- */
+                    function drawSeg(i, delay) {
+                        drawn[i] = true;
+                        const s = segs[i];
+                        if (!s) return;
+                        if (reduce) {
+                            s.paths.forEach(p => p.style.strokeDashoffset = 0);
+                            s.dot.style.opacity = 1;
+                            s.arrow.style.opacity = 1;
+                            if (i === YES_SEG) yesLabel.classList.add('is-on');
+                            return;
+                        }
+                        void svg.getBoundingClientRect(); // paksa reflow agar transisi berjalan
+                        s.paths.forEach(p => {
+                            p.style.transition = 'stroke-dashoffset .8s cubic-bezier(.4,0,.2,1) ' + delay + 's';
+                            p.style.strokeDashoffset = 0;
+                        });
+                        s.dot.style.transition = 'opacity .3s ease ' + delay + 's';
+                        s.dot.style.opacity = 1;
+                        s.arrow.style.transition = 'opacity .3s ease ' + (delay + .7) + 's';
+                        s.arrow.style.opacity = 1;
+                        if (i === YES_SEG && yesLabel) {
+                            yesLabel.style.transitionDelay = (delay + .5) + 's';
+                            yesLabel.classList.add('is-on');
+                        }
+                    }
+
+                    /* ---------- Progres garis tengah/kiri (tablet & mobile) ---------- */
+                    function progress() {
+                        if (desktop.matches) return;
+                        if (reduce) {
+                            root.style.setProperty('--wbs-p', 1);
+                            return;
+                        }
+                        const r = zig.getBoundingClientRect();
+                        if (!r.height) return;
+                        const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+                        root.style.setProperty('--wbs-p', p.toFixed(3));
+                    }
+
+                    /* ---------- Reveal tahapan saat terlihat ---------- */
+                    function reveal(list) {
+                        build();
+                        const stagger = desktop.matches ? 0.55 : 0.1;
+                        list.forEach((el, k) => {
+                            const i = steps.indexOf(el);
+                            const delay = reduce ? 0 : k * stagger;
+                            el.style.setProperty('--d', delay + 's');
+                            el.classList.add('is-visible');
+                            if (i < steps.length - 1) {
+                                if (desktop.matches) drawSeg(i, delay + 0.35);
+                                else drawn[i] = true;
+                            }
+                        });
+                    }
+
+                    if (reduce || !('IntersectionObserver' in window)) {
+                        steps.forEach(el => el.classList.add('is-visible'));
+                        steps.forEach((_, i) => drawn[i] = true);
+                    } else {
+                        const io = new IntersectionObserver(entries => {
+                            const vis = entries.filter(e => e.isIntersecting).map(e => e.target)
+                                .sort((a, b) => steps.indexOf(a) - steps.indexOf(b));
+                            if (!vis.length) return;
+                            vis.forEach(el => io.unobserve(el));
+                            reveal(vis);
                         }, {
-                            threshold: .25
-                        }) :
-                        null;
-                    items.forEach(el => io ? io.observe(el) : el.classList.add('in'));
+                            threshold: 0.15,
+                            rootMargin: '0px 0px -6% 0px'
+                        });
+                        steps.forEach(el => io.observe(el));
+                    }
+
+                    /* ---------- Rebuild saat ukuran berubah / tab dibuka ---------- */
+                    let raf = 0;
+
+                    function refresh() {
+                        cancelAnimationFrame(raf);
+                        raf = requestAnimationFrame(() => {
+                            build();
+                            progress();
+                        });
+                    }
+                    window.updateWbsProcess = refresh;
+
+                    if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(zig);
+                    addEventListener('resize', refresh);
+                    addEventListener('load', refresh);
+                    addEventListener('scroll', () => {
+                        if (!desktop.matches) requestAnimationFrame(progress);
+                    }, {
+                        passive: true
+                    });
+                    if (desktop.addEventListener) desktop.addEventListener('change', refresh);
+                    refresh();
                 })();
             </script>
 
